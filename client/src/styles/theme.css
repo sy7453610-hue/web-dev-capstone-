@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0a0a0f;
+  --surface: #111119;
+  --surface-2: #181821;
+  --surface-3: #20202b;
+  --border: rgba(255, 255, 255, 0.1);
+  --line: var(--border);
+  --text: #f6f5f8;
+  --muted: #aaa9b7;
+  --navy: var(--text);
+  --ink: var(--text);
+  --accent: #ff4d73;
+  --accent-2: #a855f7;
+  --primary: var(--accent);
+  --primary-dark: #e83c62;
+  --gold: #ffc45c;
+  --highlight: var(--gold);
+  --success: #41d99a;
+  --danger: #ff657d;
+  --ice: var(--surface-2);
+  --paper: var(--bg);
+  --white: var(--text);
+
+  --shadow-soft: 0 24px 70px rgba(0, 0, 0, 0.48);
+  --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.3);
+  --glow-red: 0 8px 30px rgba(255, 77, 115, 0.25);
+  --font-body: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --motion-fast: 180ms ease;
+
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+}

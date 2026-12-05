@@ -1,0 +1,38 @@
+export const artists = [
+  {
+    id: "arijit-singh",
+    name: "Arijit Singh",
+    type: "Singer",
+    genre: "Bollywood / Playback",
+    image: "/images/artists/arijit-singh.jpg",
+    city: "Mumbai",
+    startingPrice: 2499,
+  },
+  {
+    id: "shreya-ghoshal",
+    name: "Shreya Ghoshal",
+    type: "Singer",
+    genre: "Bollywood / Classical",
+    image: "/images/artists/shreya-ghoshal.jpg",
+    city: "Delhi",
+    startingPrice: 2999,
+  },
+  {
+    id: "zakir-khan",
+    name: "Zakir Khan",
+    type: "Comedian",
+    genre: "Stand-up Comedy",
+    image: "/images/artists/zakir-khan.jpg",
+    city: "Jaipur",
+    startingPrice: 999,
+  },
+  {
+    id: "vir-das",
+    name: "Vir Das",
+    type: "Comedian",
+    genre: "Stand-up Comedy",
+    image: "/images/artists/vir-das.jpg",
+    city: "Bengaluru",
+    startingPrice: 1499,
+  },
+];

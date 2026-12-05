@@ -1,0 +1,6 @@
+# Purpose: Keep dependencies, environment secrets, and generated files out of version control.
+node_modules/
+.env
+.env.*
+!.env.example
+dist/

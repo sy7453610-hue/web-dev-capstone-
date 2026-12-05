@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Vibeo</title>
+  <defs>
+    <linearGradient id="vibeo" x1="5" y1="8" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff4d73"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#0a0a0f"/>
+  <path d="M13 21h8l11 22 11-22h8L35 51h-6L13 21Z" fill="url(#vibeo)"/>
+  <path d="M49 25v12m5-18v24m5-17v10" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+</svg>

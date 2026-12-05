@@ -1,0 +1,251 @@
+{
+  "info": {
+    "_postman_id": "62d91e2d-3e87-4c12-9722-1c47b0e1aa08",
+    "name": "Vibeo API",
+    "description": "Local API smoke requests. Set apiUrl to http://localhost:5000/api. Log in using the seeded demo accounts or create development accounts. Never run seed against production.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "apiUrl", "value": "http://localhost:5000/api" },
+    { "key": "apiOrigin", "value": "http://localhost:5000" },
+    { "key": "userToken", "value": "" },
+    { "key": "organizerToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "eventId", "value": "" },
+    { "key": "bookingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health and discovery",
+      "item": [
+        {
+          "name": "Health",
+          "request": { "method": "GET", "url": "{{apiOrigin}}/health" }
+        },
+        {
+          "name": "List upcoming events",
+          "request": { "method": "GET", "url": "{{apiUrl}}/events?sort=date&page=1&limit=12" }
+        },
+        {
+          "name": "Event detail and seats",
+          "request": { "method": "GET", "url": "{{apiUrl}}/events/{{eventId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "User login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('userToken', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"user1@ticketpop.com\",\"password\":\"Test@1234\"}" },
+            "url": "{{apiUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Organizer login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('organizerToken', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"organizer1@ticketpop.com\",\"password\":\"Test@1234\"}" },
+            "url": "{{apiUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Admin login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) pm.collectionVariables.set('adminToken', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"admin@ticketpop.com\",\"password\":\"Test@1234\"}" },
+            "url": "{{apiUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{userToken}}", "type": "string" }] },
+            "url": "{{apiUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Lock seats",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{userToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\"eventId\":\"{{eventId}}\",\"seats\":[\"A1\"]}" },
+            "url": "{{apiUrl}}/bookings/lock"
+          }
+        },
+        {
+          "name": "Confirm booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{userToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\"eventId\":\"{{eventId}}\",\"seats\":[\"A1\"]}" },
+            "url": "{{apiUrl}}/bookings"
+          }
+        },
+        {
+          "name": "My bookings",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{userToken}}", "type": "string" }] },
+            "url": "{{apiUrl}}/bookings/my"
+          }
+        },
+        {
+          "name": "Organizer statistics",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{organizerToken}}", "type": "string" }] },
+            "url": "{{apiUrl}}/bookings/organizer/stats"
+          }
+        },
+        {
+          "name": "Event attendees",
+          "request": {
+            "method": "GET",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{organizerToken}}", "type": "string" }] },
+            "url": "{{apiUrl}}/bookings/event/{{eventId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "Dashboard stats",
+          "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/stats" }
+        },
+        {
+          "name": "Analytics",
+          "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/analytics" }
+        },
+        {
+          "name": "List and filter users",
+          "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/users?status=active&page=1&limit=20" }
+        },
+        {
+          "name": "User details and booking summary",
+          "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/users/{{userId}}" }
+        },
+        {
+          "name": "Change user role",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\"role\":\"organizer\"}" },
+            "url": "{{apiUrl}}/admin/users/{{userId}}/role"
+          }
+        },
+        {
+          "name": "Block or unblock user",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\"isActive\":false}" },
+            "url": "{{apiUrl}}/admin/users/{{userId}}/status"
+          }
+        },
+        {
+          "name": "Delete user",
+          "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/users/{{userId}}" }
+        },
+        {
+          "name": "List all events with sales",
+          "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/events?page=1&limit=20" }
+        },
+        {
+          "name": "Feature or unfeature event",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\"featured\":true}" },
+            "url": "{{apiUrl}}/admin/events/{{eventId}}/featured"
+          }
+        },
+        {
+          "name": "Change event status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\"status\":\"cancelled\"}" },
+            "url": "{{apiUrl}}/admin/events/{{eventId}}/status"
+          }
+        },
+        {
+          "name": "Delete event",
+          "request": { "method": "DELETE", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/events/{{eventId}}" }
+        },
+        {
+          "name": "List and filter bookings",
+          "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/bookings?status=confirmed&search=&page=1&limit=20" }
+        },
+        {
+          "name": "Cancel booking",
+          "request": { "method": "PUT", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/bookings/{{bookingId}}/cancel" }
+        },
+        {
+          "name": "Export users CSV",
+          "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/export/users.csv" }
+        },
+        {
+          "name": "Export bookings CSV",
+          "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/export/bookings.csv" }
+        },
+        {
+          "name": "Audit log",
+          "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] }, "url": "{{apiUrl}}/admin/audit-logs?page=1&limit=20" }
+        }
+      ]
+    }
+  ]
+}
